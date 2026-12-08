@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130007-348F-MekeraSomerYesilMatrixArcRanks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $C=AB$ and $k=\\operatorname{rank}C$. In the annihilator digraph, Definition 4.1 gives the arc $A\\to B$ exactly when there exists $L\\in M_n(F)$ with $LC=0$, $LA\\ne 0$ and $LB\\ne 0$, or there exists $R\\in M_n(F)$ with $CR=0$, $AR\\ne 0$ and $BR\\ne 0$.\n\nProve the following rank criterion for the ordered arc.\n\n$$\nA\\to B\\ \\Longleftrightarrow\\\n\\bigl(k<\\operatorname{rank}A\\ \\land\\ k<\\operatorname{rank}[C\\mid B]\\bigr)\n\\ \\lor\\\n\\left(k<\\operatorname{rank}B\\ \\land\\\n k<\\operatorname{rank}\\begin{bmatrix}C\\\\ A\\end{bmatrix}\\right).\n$$\n\nThe block $[C\\mid B]$ appends the columns of $B$ to the right of $C$. The vertical block stacks the rows of $A$ below $C$.",
+          "title": "Rank criterion for ordered arcs in the matrix annihilator digraph (Mekera–Somer–Yeşil)",
+          "value": "The criterion decides each directed arc by rank computations over the given field. The two block ranks detect whether a single witness on the corresponding side avoids both endpoint annihilators, including over the two-element field."
+        },
+        "zh": {
+          "statement": "记 $C=AB$，$k=\\operatorname{rank}C$。按定义 4.1，湮灭子有向图中有弧 $A\\to B$，当且仅当存在 $L\\in M_n(F)$ 使得 $LC=0$、$LA\\ne 0$ 且 $LB\\ne 0$，或存在 $R\\in M_n(F)$ 使得 $CR=0$、$AR\\ne 0$ 且 $BR\\ne 0$。\n\n证明下列有序弧的秩判据。\n\n$$\nA\\to B\\ \\Longleftrightarrow\\\n\\bigl(k<\\operatorname{rank}A\\ \\land\\ k<\\operatorname{rank}[C\\mid B]\\bigr)\n\\ \\lor\\\n\\left(k<\\operatorname{rank}B\\ \\land\\\n k<\\operatorname{rank}\\begin{bmatrix}C\\\\ A\\end{bmatrix}\\right).\n$$\n\n$[C\\mid B]$ 表示把 $B$ 的列接在 $C$ 右边。竖直分块矩阵把 $A$ 的行叠在 $C$ 下方。",
+          "title": "矩阵湮灭子有向图的有序弧秩判据（Mekera–Somer–Yeşil）",
+          "value": "该判据通过在给定域上计算矩阵的秩来判定每条有向弧。两个分块矩阵的秩分别检验在对应一侧是否存在同时避开两个端点湮灭子的同一见证，二元域也适用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rasie Mekera",
+          "Defne Somer",
+          "Didem Yeşil"
+        ],
+        "locator": "arXiv:2608.09243v2, §7, p. 17, paragraph beginning “Future studies”, clause beginning “as well as how the arcs” and ending “in terms of matrix ranks”.",
+        "path": "README.md",
+        "prior_credit": "Mekera, Somer and Yeşil define ordered annihilator arcs in Definition 4.1 and ask for a rank characterization in §7. TrureTuring contributors give the two block-rank tests above. The pinned theorem MekeraRankIntegration.arc_iff_rank proves the criterion over every field for all distinct nonzero singular matrices of size n ≥ 2. The two witness equivalences are proved separately in AnnihilatorRank.lean.",
+        "revision": "46a4f951d0c89f9a9b560d034c6c46a516e23929",
+        "sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143"
+      },
+      "state": "preparing",
+      "target_digest": "4d238028797d7cddb96dcab8e91fcc3fcadfc954cb7ec10d46ee9186423e6564"
+    }
+  }
 }
