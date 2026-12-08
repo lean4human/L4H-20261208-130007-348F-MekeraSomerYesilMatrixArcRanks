@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Matrix dimensions 0 and 1 have no nonzero singular vertices. At n = 2 the same witness argument applies. It uses the fact that two proper subspaces cannot cover the kernel, which also holds over the two-element field. Repeated endpoints and zero endpoints are excluded as in Definition 4.1.",
+      "clause": "matrix-ring-and-vertices",
+      "conclusion": "The rank equivalence concerns every allowable ordered pair of vertices.",
+      "definitions": "Nonzero one-sided zero divisors are precisely the nonzero singular matrices. Matrix invertibility rules out either annihilator and a nonzero kernel gives a nonzero right annihilator.",
+      "dependencies": "The target imports Mathlib for matrix determinants, ranks and row/column blocks. The cited proof converts determinant-zero hypotheses to vertices, uses strict kernel inclusions and rank–nullity for the right branch, and transposes with exchanged endpoints for the left branch.",
+      "hypotheses": "Both endpoints have determinant zero, are nonzero, and are distinct.",
+      "nonvacuity": "For n ≥ 2 over each field, take matrix units A = E11 and B = E22. Both endpoints are nonzero singular and distinct, AB = 0, and the identity matrix witnesses the arc. For A = E11 and B = E12 one has AB = B and BA = 0, so the two orientations give different answers.",
+      "quantifiers": "Every field and every dimension n ≥ 2, then every ordered pair of square matrices of size n.",
+      "scope_and_credit": "Rasie Mekera, Defne Somer and Didem Yeşil give Definition 4.1 and ask the characterization in §7. The TrureTuring contributors supply and formally prove the block-rank formula in the cited arc_iff_rank at revision 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Matrix dimensions 0 and 1 have no nonzero singular vertices. At n = 2 the same witness argument applies. It uses the fact that two proper subspaces cannot cover the kernel, which also holds over the two-element field. Repeated endpoints and zero endpoints are excluded as in Definition 4.1.",
+      "clause": "ordered-arc",
+      "conclusion": "Either witness makes an arc from A to B. Reversing the order tests the product BA.",
+      "definitions": "The differences from the unions of endpoint annihilators in Definition 4.1 expand to the two disjuncts. Each nonzero product condition already excludes the zero witness.",
+      "dependencies": "The target imports Mathlib for matrix determinants, ranks and row/column blocks. The cited proof converts determinant-zero hypotheses to vertices, uses strict kernel inclusions and rank–nullity for the right branch, and transposes with exchanged endpoints for the left branch.",
+      "hypotheses": "The arc definition requires two distinct vertices and uses the product AB in the specified orientation.",
+      "nonvacuity": "For n ≥ 2 over each field, take matrix units A = E11 and B = E22. Both endpoints are nonzero singular and distinct, AB = 0, and the identity matrix witnesses the arc. For A = E11 and B = E12 one has AB = B and BA = 0, so the two orientations give different answers.",
+      "quantifiers": "Each branch existentially quantifies one witness in the ambient matrix ring. Each witness satisfies its three same-side conditions together.",
+      "scope_and_credit": "Rasie Mekera, Defne Somer and Didem Yeşil give Definition 4.1 and ask the characterization in §7. The TrureTuring contributors supply and formally prove the block-rank formula in the cited arc_iff_rank at revision 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Matrix dimensions 0 and 1 have no nonzero singular vertices. At n = 2 the same witness argument applies. It uses the fact that two proper subspaces cannot cover the kernel, which also holds over the two-element field. Repeated endpoints and zero endpoints are excluded as in Definition 4.1.",
+      "clause": "block-rank-criterion",
+      "conclusion": "The two left inequalities and the two right inequalities characterize the two witnesses, respectively. Their disjunction is equivalent to the arc in both directions.",
+      "definitions": "Matrix.fromCols appends B horizontally to C. Matrix.fromRows stacks A below C. Each comparison uses rank(C) as the strict lower value.",
+      "dependencies": "The target imports Mathlib for matrix determinants, ranks and row/column blocks. The cited proof converts determinant-zero hypotheses to vertices, uses strict kernel inclusions and rank–nullity for the right branch, and transposes with exchanged endpoints for the left branch.",
+      "hypotheses": "F is any field and n ≥ 2. Both endpoints satisfy the distinct nonzero singular hypotheses.",
+      "nonvacuity": "For n ≥ 2 over each field, take matrix units A = E11 and B = E22. Both endpoints are nonzero singular and distinct, AB = 0, and the identity matrix witnesses the arc. For A = E11 and B = E12 one has AB = B and BA = 0, so the two orientations give different answers.",
+      "quantifiers": "The biconditional and both rank tests apply uniformly to each ordered pair meeting the matrix-ring hypotheses.",
+      "scope_and_credit": "Rasie Mekera, Defne Somer and Didem Yeşil give Definition 4.1 and ask the characterization in §7. The TrureTuring contributors supply and formally prove the block-rank formula in the cited arc_iff_rank at revision 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49df48824b5c1d7efdd086551b1e4788b91f49d6ef6ad55048f772b0273bfae0",
+  "repository": "lean4human/L4H-20261208-130007-348F-MekeraSomerYesilMatrixArcRanks",
+  "reviewer_operation": "site-review-RjeEP8G-0jcbvha02Ayk84vRw-L8tqvKyVqGmp9Ntgw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The matrix-rank clause of §7, p. 17 is answered by the displayed equivalence for every allowed field, dimension and ordered pair of vertices. Section 2 and Definition 4.1 specify the vertex and arc predicates, and §6 fixes the full matrix ring and n ≥ 2. The endpoint conditions, both same-side existential tests and both rank branches are present in the frozen manuscript and Lean target. The paper supplies the question, and the pinned TrureTuring declaration supplies the rank formula.",
+  "source_digest": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143",
+  "target_id": "proposition"
+}

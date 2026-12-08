@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices are the nonzero singular matrices in $M_n(F)$.",
+      "id": "matrix-ring-and-vertices",
+      "lean_fragment": "∀ A B : Matrix (Fin n) (Fin n) F,\n      A ≠ B → (A ≠ 0 ∧ A.det = 0) → (B ≠ 0 ∧ B.det = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exists $L\\in M_n(F)$ with $LC=0$, $LA\\ne 0$ and $LB\\ne 0$, or there exists $R\\in M_n(F)$ with $CR=0$, $AR\\ne 0$ and $BR\\ne 0$.",
+      "id": "ordered-arc",
+      "lean_fragment": "(∃ t : R, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0) ∨\n      (∃ t : R, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following rank criterion for the ordered arc.",
+      "id": "block-rank-criterion",
+      "lean_fragment": "((A * B).rank < A.rank ∧ (A * B).rank < (Matrix.fromCols (A * B) B).rank) ∨\n        ((A * B).rank < B.rank ∧ (A * B).rank < (Matrix.fromRows (A * B) A).rank)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46a4f951d0c89f9a9b560d034c6c46a516e23929",
+  "reading": {
+    "en": {
+      "contribution": "Comparing the product rank with the endpoint and block ranks decides each directed arc. Each pair of inequalities detects a witness on one side.",
+      "credit": "Rasie Mekera, Defne Somer and Didem Yeşil give Definition 4.1 and ask the characterization in §7. The TrureTuring contributors supply and formally prove the block-rank formula in the cited arc_iff_rank at revision 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "motivation": "Section 7 asks for a rank characterization of the arcs of the annihilator digraph of a full matrix ring over a field.",
+      "statement": "Write $C=AB$ and $k=\\operatorname{rank}C$. In the annihilator digraph, Definition 4.1 gives the arc $A\\to B$ exactly when there exists $L\\in M_n(F)$ with $LC=0$, $LA\\ne 0$ and $LB\\ne 0$, or there exists $R\\in M_n(F)$ with $CR=0$, $AR\\ne 0$ and $BR\\ne 0$.\n\nProve the following rank criterion for the ordered arc.\n\n$$\nA\\to B\\ \\Longleftrightarrow\\\n\\bigl(k<\\operatorname{rank}A\\ \\land\\ k<\\operatorname{rank}[C\\mid B]\\bigr)\n\\ \\lor\\\n\\left(k<\\operatorname{rank}B\\ \\land\\\n k<\\operatorname{rank}\\begin{bmatrix}C\\\\ A\\end{bmatrix}\\right).\n$$\n\nThe block $[C\\mid B]$ appends the columns of $B$ to the right of $C$. The vertical block stacks the rows of $A$ below $C$.",
+      "title": "Rank criterion for ordered arcs in the matrix annihilator digraph (Mekera–Somer–Yeşil)"
+    },
+    "zh": {
+      "contribution": "比较乘积、端点与分块矩阵的秩即可判定每条有向弧。每对不等式检验对应一侧是否存在同一个见证。",
+      "credit": "Rasie Mekera、Defne Somer 与 Didem Yeşil 在定义 4.1 给出弧的定义，并在第 7 节提出秩刻画问题。TrureTuring 贡献者在所引固定提交中给出并形式化证明这条分块秩判据。",
+      "motivation": "原论文第 7 节询问如何用矩阵的秩刻画全矩阵环的湮灭子有向图中的弧。",
+      "statement": "记 $C=AB$，$k=\\operatorname{rank}C$。按定义 4.1，湮灭子有向图中有弧 $A\\to B$，当且仅当存在 $L\\in M_n(F)$ 使得 $LC=0$、$LA\\ne 0$ 且 $LB\\ne 0$，或存在 $R\\in M_n(F)$ 使得 $CR=0$、$AR\\ne 0$ 且 $BR\\ne 0$。\n\n证明下列有序弧的秩判据。\n\n$$\nA\\to B\\ \\Longleftrightarrow\\\n\\bigl(k<\\operatorname{rank}A\\ \\land\\ k<\\operatorname{rank}[C\\mid B]\\bigr)\n\\ \\lor\\\n\\left(k<\\operatorname{rank}B\\ \\land\\\n k<\\operatorname{rank}\\begin{bmatrix}C\\\\ A\\end{bmatrix}\\right).\n$$\n\n$[C\\mid B]$ 表示把 $B$ 的列接在 $C$ 右边。竖直分块矩阵把 $A$ 的行叠在 $C$ 下方。",
+      "title": "矩阵湮灭子有向图的有序弧秩判据（Mekera–Somer–Yeşil）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130007-348F-MekeraSomerYesilMatrixArcRanks",
+  "review_scope": {
+    "boundary_cases": "Matrix dimensions 0 and 1 have no nonzero singular vertices. At n = 2 the same witness argument applies. It uses the fact that two proper subspaces cannot cover the kernel, which also holds over the two-element field. Repeated endpoints and zero endpoints are excluded as in Definition 4.1.",
+    "correspondence": {
+      "conclusion": "The arc A → B is equivalent to a disjunction. The left branch requires rank(AB) below both rank(A) and rank([AB | B]). The right branch requires rank(AB) below both rank(B) and the rank of AB stacked above A.",
+      "correspondence": "mekeraRankVertex expands the nonzero zero-divisor test, and mekeraRankArc expands both same-side witness tests for the ordered product AB. The biconditional pairs the left test with Matrix.fromCols (A * B) B and the right test with Matrix.fromRows (A * B) A. The frozen English and submitted Chinese text express the same assumptions and both strict inequalities per branch.",
+      "definitions": "Section 2 defines Z(S) by a nonzero annihilator on either side. Definition 4.1 takes distinct vertices in Z(S) excluding zero. Set C = AB. Membership in the left annihilator of C outside the union of the endpoint left annihilators is exactly existence of L with LC = 0, LA ≠ 0 and LB ≠ 0. The right side is the corresponding test CR = 0, AR ≠ 0 and BR ≠ 0.",
+      "hypotheses": "Section 6 takes n ≥ 2 and a field F. The target quantifies over arbitrary F and n and distinct ordered square matrices A, B with both matrices nonzero and both determinants zero. A singular matrix has a nonzero kernel vector and hence a nonzero matrix annihilator. An invertible matrix cannot annihilate a nonzero matrix on either side.",
+      "reviewer": "site-review-RjeEP8G-0jcbvha02Ayk84vRw-L8tqvKyVqGmp9Ntgw",
+      "scope": "The rank test decides each individual ordered arc for every pair of vertices in every full matrix ring in §6. The graph comparison, nilpotent adjacency and end-vertex questions occupy other clauses of §7.",
+      "source_statement": "The second paragraph of §7, p. 17 of arXiv:2608.09243v2 asks how the arcs of the annihilator digraph of the full matrix ring can be characterized in terms of matrix ranks. The frozen manuscript states the explicit criterion established in the cited TrureTuring result."
+    },
+    "dependencies": "The target imports Mathlib for matrix determinants, ranks and row/column blocks. The cited proof converts determinant-zero hypotheses to vertices, uses strict kernel inclusions and rank–nullity for the right branch, and transposes with exchanged endpoints for the left branch.",
+    "domains": "F ranges over fields in the Lean universe u. Both endpoints and each witness range over n-by-n matrices over F. Block indexes are finite sums of Fin n and rank values are natural numbers.",
+    "nonvacuity": "For n ≥ 2 over each field, take matrix units A = E11 and B = E22. Both endpoints are nonzero singular and distinct, AB = 0, and the identity matrix witnesses the arc. For A = E11 and B = E12 one has AB = B and BA = 0, so the two orientations give different answers.",
+    "preparer": "site-publication-46a4f951d0c89f9a9b560d034c6c46a516e23929",
+    "reviewer": "site-review-RjeEP8G-0jcbvha02Ayk84vRw-L8tqvKyVqGmp9Ntgw",
+    "source_sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143",
+    "target_digest": "4d238028797d7cddb96dcab8e91fcc3fcadfc954cb7ec10d46ee9186423e6564"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rasie Mekera",
+      "Defne Somer",
+      "Didem Yeşil"
+    ],
+    "locator": "arXiv:2608.09243v2, §7, p. 17, paragraph beginning “Future studies”, clause beginning “as well as how the arcs” and ending “in terms of matrix ranks”.",
+    "path": "README.md",
+    "prior_credit": "Mekera, Somer and Yeşil define ordered annihilator arcs in Definition 4.1 and ask for a rank characterization in §7. TrureTuring contributors give the two block-rank tests above. The pinned theorem MekeraRankIntegration.arc_iff_rank proves the criterion over every field for all distinct nonzero singular matrices of size n ≥ 2. The two witness equivalences are proved separately in AnnihilatorRank.lean.",
+    "revision": "46a4f951d0c89f9a9b560d034c6c46a516e23929",
+    "sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143"
+  },
+  "source_digest": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143",
+  "sources": {
+    "README.md": {
+      "sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Nonsingular\nimport Mathlib.LinearAlgebra.Matrix.Rank\nimport Mathlib.Data.Matrix.ColumnRowPartitioned\n\nuniverse u\n\n/-- The vertices in Definition 4.1 are the nonzero zero divisors. -/\ndef mekeraRankVertex {R : Type u} [Mul R] [Zero R] (x : R) : Prop :=\n  x ≠ 0 ∧ ∃ t : R, t ≠ 0 ∧ (x * t = 0 ∨ t * x = 0)\n\n/-- An ordered arc uses a witness on at least one side of the product. -/\ndef mekeraRankArc {R : Type u} [Mul R] [Zero R] (x y : R) : Prop :=\n  mekeraRankVertex x ∧ mekeraRankVertex y ∧ x ≠ y ∧\n    ((∃ t : R, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0) ∨\n      (∃ t : R, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0))\n\n/-- The block-rank criterion for distinct nonzero singular matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] (n : ℕ), 2 ≤ n →\n    ∀ A B : Matrix (Fin n) (Fin n) F,\n      A ≠ B → (A ≠ 0 ∧ A.det = 0) → (B ≠ 0 ∧ B.det = 0) →\n      (mekeraRankArc A B ↔\n        ((A * B).rank < A.rank ∧ (A * B).rank < (Matrix.fromCols (A * B) B).rank) ∨\n        ((A * B).rank < B.rank ∧ (A * B).rank < (Matrix.fromRows (A * B) A).rank))\n",
+    "state": "preparing",
+    "target_digest": "4d238028797d7cddb96dcab8e91fcc3fcadfc954cb7ec10d46ee9186423e6564"
+  },
+  "target_id": "proposition"
+}
