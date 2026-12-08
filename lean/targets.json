@@ -24,6 +24,30 @@
           "value": "该判据通过在给定域上计算矩阵的秩来判定每条有向弧。两个分块矩阵的秩分别检验在对应一侧是否存在同时避开两个端点湮灭子的同一见证，二元域也适用。"
         }
       },
+      "review": {
+        "boundary_cases": "Matrix dimensions 0 and 1 have no nonzero singular vertices. At n = 2 the same witness argument applies. It uses the fact that two proper subspaces cannot cover the kernel, which also holds over the two-element field. Repeated endpoints and zero endpoints are excluded as in Definition 4.1.",
+        "correspondence": {
+          "conclusion": "The arc A → B is equivalent to a disjunction. The left branch requires rank(AB) below both rank(A) and rank([AB | B]). The right branch requires rank(AB) below both rank(B) and the rank of AB stacked above A.",
+          "correspondence": "mekeraRankVertex expands the nonzero zero-divisor test, and mekeraRankArc expands both same-side witness tests for the ordered product AB. The biconditional pairs the left test with Matrix.fromCols (A * B) B and the right test with Matrix.fromRows (A * B) A. The frozen English and submitted Chinese text express the same assumptions and both strict inequalities per branch.",
+          "definitions": "Section 2 defines Z(S) by a nonzero annihilator on either side. Definition 4.1 takes distinct vertices in Z(S) excluding zero. Set C = AB. Membership in the left annihilator of C outside the union of the endpoint left annihilators is exactly existence of L with LC = 0, LA ≠ 0 and LB ≠ 0. The right side is the corresponding test CR = 0, AR ≠ 0 and BR ≠ 0.",
+          "hypotheses": "Section 6 takes n ≥ 2 and a field F. The target quantifies over arbitrary F and n and distinct ordered square matrices A, B with both matrices nonzero and both determinants zero. A singular matrix has a nonzero kernel vector and hence a nonzero matrix annihilator. An invertible matrix cannot annihilate a nonzero matrix on either side.",
+          "reviewer": "site-review-RjeEP8G-0jcbvha02Ayk84vRw-L8tqvKyVqGmp9Ntgw",
+          "scope": "The rank test decides each individual ordered arc for every pair of vertices in every full matrix ring in §6. The graph comparison, nilpotent adjacency and end-vertex questions occupy other clauses of §7.",
+          "source_statement": "The second paragraph of §7, p. 17 of arXiv:2608.09243v2 asks how the arcs of the annihilator digraph of the full matrix ring can be characterized in terms of matrix ranks. The frozen manuscript states the explicit criterion established in the cited TrureTuring result."
+        },
+        "dependencies": "The target imports Mathlib for matrix determinants, ranks and row/column blocks. The cited proof converts determinant-zero hypotheses to vertices, uses strict kernel inclusions and rank–nullity for the right branch, and transposes with exchanged endpoints for the left branch.",
+        "domains": "F ranges over fields in the Lean universe u. Both endpoints and each witness range over n-by-n matrices over F. Block indexes are finite sums of Fin n and rank values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "217e186cb07f8a262514093c77da9037fa380ce9529d3545eaf99287a4051963",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49df48824b5c1d7efdd086551b1e4788b91f49d6ef6ad55048f772b0273bfae0"
+        },
+        "nonvacuity": "For n ≥ 2 over each field, take matrix units A = E11 and B = E22. Both endpoints are nonzero singular and distinct, AB = 0, and the identity matrix witnesses the arc. For A = E11 and B = E12 one has AB = B and BA = 0, so the two orientations give different answers.",
+        "preparer": "site-publication-46a4f951d0c89f9a9b560d034c6c46a516e23929",
+        "reviewer": "site-review-RjeEP8G-0jcbvha02Ayk84vRw-L8tqvKyVqGmp9Ntgw",
+        "source_sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143",
+        "target_digest": "4d238028797d7cddb96dcab8e91fcc3fcadfc954cb7ec10d46ee9186423e6564"
+      },
       "source": {
         "authors": [
           "Rasie Mekera",
@@ -36,7 +60,7 @@
         "revision": "46a4f951d0c89f9a9b560d034c6c46a516e23929",
         "sha256": "4b93bd908062afe57d709506e68b024a8961fa6e6740cb52c2a98707b2aad143"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d238028797d7cddb96dcab8e91fcc3fcadfc954cb7ec10d46ee9186423e6564"
     }
   }
